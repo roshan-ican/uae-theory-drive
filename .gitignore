@@ -1,0 +1,18 @@
+# Dependencies & Build
+node_modules/
+.next/
+out/
+
+# Local env & secrets
+.env*.local
+
+# Duplicate GIF output (public/gifs/ is the deployed source of truth)
+output/
+
+# Large local reference files
+*.pdf
+original-*.gif
+
+# Local tool state
+.impeccable/config.local.json
+data/contributions.json

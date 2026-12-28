@@ -1,0 +1,25 @@
+{
+  "name": "uae-driving-theory-study",
+  "version": "1.0.0",
+  "description": "Free UAE Light Vehicle driving theory study site with animated scenario and right-move GIFs.",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "generate": "node scripts/generate-gifs.mjs"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "next": "^16.5.3",
+    "puppeteer-core": "^23.11.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}

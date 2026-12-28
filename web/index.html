@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>UAE Theory Drive — Free 45-Question Abu Dhabi Practice & Exam</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M7 19l2.2-6.2A2.5 2.5 0 0 1 11.6 11h8.8a2.5 2.5 0 0 1 2.4 1.8L25 19v4a1 1 0 0 1-1 1h-1.5a1 1 0 0 1-1-1v-1H10.5v1a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-4z' fill='%23fff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14v-5l-2-5H7l-2 5v5Z" />
+            <circle cx="7.5" cy="17.5" r="1.5" />
+            <circle cx="16.5" cy="17.5" r="1.5" />
+            <path d="M5 12h14" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <h1>UAE Theory Drive</h1>
+          <p class="tagline">45 animated Abu Dhabi Light Vehicle theory questions</p>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="Study mode">
+        <button id="tab-practice" class="tab-btn active" role="tab" aria-selected="true" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Practice</span>
+        </button>
+        <button id="tab-exam" class="tab-btn" role="tab" aria-selected="false" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="13" r="8" />
+            <path d="M12 9v4l2.5 2.5" />
+            <path d="M9 2h6" />
+          </svg>
+          <span>Exam (45Q)</span>
+        </button>
+        <button id="tab-gallery" class="tab-btn" role="tab" aria-selected="false" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+          <span>All GIFs</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- EXAM INTRO SCREEN -->
+    <section id="exam-intro" class="exam-intro hidden" aria-label="Abu Dhabi Theory Mock Exam Info">
+      <div class="exam-intro-card">
+        <h2>Abu Dhabi Theory Mock Exam</h2>
+        <p class="exam-lead">
+          Simulates the real Emirates Driving Company light vehicle theory test — no answer reveals until you submit, followed by full Right Move GIF review for every question.
+        </p>
+
+        <div class="exam-specs">
+          <div class="spec-item">
+            <span class="spec-value tabular">45</span>
+            <span class="spec-label">Multiple-choice questions</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value tabular">30:00</span>
+            <span class="spec-label">Minutes (~40s / question)</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-value tabular">36 / 45</span>
+            <span class="spec-label">Pass mark (80% · max 9 mistakes)</span>
+          </div>
+        </div>
+
+        <p class="exam-note">
+          Starting Jan 1, 2027, the UAE federal minimum is 75% (34/45), while aiming for <strong>36/45 (80%)</strong> keeps you safe under the Abu Dhabi standard.
+        </p>
+
+        <label class="shuffle-check">
+          <input type="checkbox" id="chk-shuffle" checked />
+          <span>Shuffle question order (recommended for exam practice)</span>
+        </label>
+
+        <div class="exam-start-actions">
+          <button id="btn-start-exam" class="btn btn-primary btn-lg" type="button">Start 30-Minute Exam</button>
+          <button id="btn-back-practice" class="btn btn-secondary" type="button">Back to Practice Mode</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ / EXAM ACTIVE WORKSPACE -->
+    <section id="quiz-view" aria-label="Practice and Exam Workspace">
+      <!-- Chapter Filter (Practice Mode Only) -->
+      <div id="practice-filters" class="chapter-filters" role="group" aria-label="Filter by chapter"></div>
+
+      <!-- Exam Live Status Bar (Exam Mode Only) -->
+      <div id="exam-bar" class="exam-bar hidden">
+        <div class="exam-bar-left">
+          <span class="exam-chip">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="13" r="8" />
+              <path d="M12 9v4l2.5 2.5" />
+            </svg>
+            <strong id="exam-timer" class="tabular">30:00</strong>
+          </span>
+          <span id="exam-answered-count" class="exam-stat tabular">0 / 45 answered</span>
+        </div>
+        <div class="exam-bar-right">
+          <button id="btn-flag" class="btn btn-ghost btn-sm" type="button">Flag</button>
+          <button id="btn-submit-exam" class="btn btn-primary btn-sm" type="button">Submit Exam</button>
+        </div>
+      </div>
+
+      <div class="quiz-meta">
+        <div class="progress-wrap">
+          <div class="progress-labels">
+            <span id="progress-text" class="tabular">Question 1 of 45</span>
+            <span id="score-text" class="score-pill tabular">Score: 0 / 0</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="question-pills" class="question-pills" aria-label="Jump to question"></div>
+      </div>
+
+      <article id="quiz-card" class="study-card">
+        <div class="card-header">
+          <div class="badges">
+            <span id="badge-section" class="pill pill-blue">Ch 1 · Sec 1.5.1</span>
+            <span id="badge-page" class="pill pill-slate">Handbook p. 20</span>
+            <span id="badge-view" class="pill pill-teal">Top-Down</span>
+          </div>
+          <div id="gif-toggle" class="gif-toggle hidden" role="group" aria-label="Toggle animation view">
+            <button id="btn-show-question" class="toggle-pill" type="button">Scenario</button>
+            <button id="btn-show-answer" class="toggle-pill active" type="button">Right Move</button>
+          </div>
+        </div>
+
+        <div class="gif-stage">
+          <img id="stage-gif" src="" width="800" height="500" alt="Driving scenario animation" />
+          <div id="stage-status" class="stage-status status-scenario">Watch the scenario</div>
+          <button id="btn-replay" class="replay-btn" type="button" aria-label="Replay animation">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Replay</span>
+          </button>
+        </div>
+
+        <div class="card-body">
+          <h2 id="question-title" class="question-title"></h2>
+          <p id="question-text" class="question-text"></p>
+
+          <div id="options-list" class="options-list" role="group" aria-label="Answer choices"></div>
+
+          <div id="feedback-box" class="feedback-box hidden" aria-live="polite">
+            <div class="feedback-row">
+              <span id="feedback-icon" class="feedback-icon" aria-hidden="true"></span>
+              <div class="feedback-content">
+                <div id="feedback-header" class="feedback-header"></div>
+                <p id="feedback-move" class="feedback-move"></p>
+                <p id="feedback-explanation" class="feedback-explanation"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <button id="btn-prev" class="btn btn-secondary" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+              <span>Previous</span>
+            </button>
+            <span class="kbd-hint">Keys: 1–4 answer · ←/→ navigate</span>
+            <button id="btn-next" class="btn btn-primary" type="button">
+              <span id="btn-next-label">Next Question</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- SUMMARY / EXAM RESULT CARD -->
+      <section id="summary-card" class="summary-card hidden" aria-label="Result Summary">
+        <div class="summary-icon" id="summary-icon" aria-hidden="true"></div>
+        <h2 id="summary-heading">Test Complete</h2>
+        <p id="summary-score" class="summary-score tabular"></p>
+        <div id="summary-stats" class="summary-stats"></div>
+        <p id="summary-note" class="summary-note"></p>
+        <div class="summary-actions">
+          <button id="btn-review-missed" class="btn btn-primary hidden" type="button">Review Missed (Right Move GIFs)</button>
+          <button id="btn-review-all" class="btn btn-secondary hidden" type="button">Review All Questions</button>
+          <button id="btn-restart" class="btn btn-secondary" type="button">Restart</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ALL GIFS CHEAT SHEET GALLERY -->
+    <section id="gallery-view" class="hidden" aria-label="All GIFs Cheat Sheet">
+      <div class="gallery-intro">
+        <h2>All 45 Driving Scenarios — Visual Cheat Sheet</h2>
+        <p>Compare every <strong>Scenario</strong> with its <strong>Right Move</strong> animation (90 GIFs total) to lock in Abu Dhabi road rules before test day.</p>
+      </div>
+      <div id="gallery-filters" class="chapter-filters" role="group" aria-label="Filter gallery by chapter"></div>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <!-- CONTRIBUTE A QUESTION FORM -->
+      <section class="contribute-card" aria-labelledby="contribute-heading">
+        <div class="contribute-head">
+          <div>
+            <h2 id="contribute-heading">Just took your theory test? Share a question</h2>
+            <p>Help other UAE learners prepare by sharing a real question or scenario you saw on your exam.</p>
+          </div>
+          <button id="btn-toggle-contribute" class="btn btn-secondary btn-sm" type="button" aria-expanded="false" aria-controls="contribute-form">
+            Contribute a Question
+          </button>
+        </div>
+
+        <form id="contribute-form" class="contribute-form hidden" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="contrib-topic">Topic</label>
+              <select id="contrib-topic" name="topic">
+                <option value="Road Rules & Priority">Road Rules & Priority</option>
+                <option value="Roundabouts & City Driving">Roundabouts & City Driving</option>
+                <option value="Motorways & Overtaking">Motorways & Overtaking</option>
+                <option value="Night, Fog & Rain">Night, Fog & Rain</option>
+                <option value="Safety, Car Systems & Signs">Safety, Car Systems & Signs</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="contrib-answer">Correct answer <span class="opt-tag">(optional)</span></label>
+              <input id="contrib-answer" name="correctAnswer" type="text" placeholder="e.g. Give way to traffic from the left" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contrib-question">Question or scenario you got <span class="req-star" aria-hidden="true">*</span></label>
+            <textarea id="contrib-question" name="question" rows="3" required placeholder="Describe the traffic situation or question you saw on your Abu Dhabi theory test..."></textarea>
+            <span id="contrib-error" class="field-error hidden" role="alert">Please enter the question or scenario before submitting.</span>
+          </div>
+
+          <div class="field">
+            <label for="contrib-tip">Tricky option or exam tip <span class="opt-tag">(optional)</span></label>
+            <input id="contrib-tip" name="tip" type="text" placeholder="e.g. Watch out for the flashing amber light + STOP sign" />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Question</button>
+            <button type="button" id="btn-contrib-email" class="btn btn-secondary">Send via Email</button>
+          </div>
+
+          <div id="contrib-success" class="contrib-success hidden" aria-live="polite">
+            <span class="contrib-check" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+            </span>
+            <span id="contrib-success-text">Thank you! Your question was saved for review.</span>
+          </div>
+
+          <div id="contrib-list-wrap" class="contrib-list-wrap hidden">
+            <div class="contrib-list-head">
+              <span id="contrib-count" class="tabular">Your submitted questions (0)</span>
+              <button type="button" id="btn-copy-contribs" class="link-btn">Copy JSON</button>
+            </div>
+            <ul id="contrib-list" class="contrib-list"></ul>
+          </div>
+        </form>
+      </section>
+
+      <div class="hire-cta">
+        <div class="hire-copy">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p>
+            <strong>Built free while studying for my UAE driving test.</strong>
+            <span>Need a web app, interactive tool, or clean UI for your project?</span>
+          </p>
+        </div>
+        <!-- Replace the email or URL below with your own portfolio, LinkedIn, or contact link -->
+        <a class="hire-btn" href="mailto:hello@example.com?subject=Hire%20Inquiry%20%E2%80%94%20UAE%20Theory%20Drive">
+          <span>Hire me</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7" />
+            <path d="M8 7h9v9" />
+          </svg>
+        </a>
+      </div>
+      <p class="footer-meta">
+        Free community study tool based on the Emirates Driving Company Light Vehicle Handbook (Abu Dhabi · 45 Questions · 30 Minutes · 36/45 Pass).
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

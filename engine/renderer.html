@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Driving Theory GIF Renderer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 800px;
+      height: 500px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stage" width="800" height="500"></canvas>
+  <script type="module">
+    import { renderScene, SCENE_IDS } from './scenes/index.js';
+    import { GIFEncoder, quantize, applyPalette } from '../node_modules/gifenc/dist/gifenc.esm.js';
+
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+    window.SCENE_IDS = SCENE_IDS;
+    window.renderFrame = (sceneId, mode, t) => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      renderScene(ctx, sceneId, mode, t);
+    };
+
+    window.encodeGifBase64 = (sceneId, mode, { frames = 56, fps = 20, holdEndMs = 700 } = {}) => {
+      const width = canvas.width;
+      const height = canvas.height;
+      const delay = Math.round(1000 / fps);
+      const gif = GIFEncoder();
+
+      for (let i = 0; i < frames; i++) {
+        const t = frames === 1 ? 0 : i / (frames - 1);
+        window.renderFrame(sceneId, mode, t);
+        const rgba = ctx.getImageData(0, 0, width, height).data;
+        const palette = quantize(rgba, 256, { format: 'rgb565' });
+        const index = applyPalette(rgba, palette, 'rgb565');
+        const frameDelay = i === frames - 1 ? delay + holdEndMs : delay;
+        gif.writeFrame(index, width, height, { palette, delay: frameDelay, repeat: 0 });
+      }
+      gif.finish();
+      const bytes = gif.bytes();
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    };
+
+    // Optional live preview via query params: ?id=q01&mode=answer
+    const params = new URLSearchParams(location.search);
+    if (params.has('id')) {
+      const id = params.get('id');
+      const mode = params.get('mode') || 'question';
+      const dur = mode === 'answer' ? 3800 : 2800;
+      let start = performance.now();
+      const tick = (now) => {
+        const t = ((now - start) % dur) / dur;
+        window.renderFrame(id, mode, t);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+  </script>
+</body>
+</html>
