@@ -37,13 +37,7 @@ export function GifStage({ sceneId, mode, alt }: GifStageProps) {
       renderScene(ctx, sceneId, mode, t);
     };
 
-    // Draw frame 0 immediately on mount/change — zero blank flash ever
-    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion) {
-      drawAt(mode === 'answer' ? 0.85 : 0.75);
-      return;
-    }
-
+    // Draw frame 0 immediately on mount/change — always animate on both desktop & mobile
     drawAt(0);
 
     let rafId = 0;
