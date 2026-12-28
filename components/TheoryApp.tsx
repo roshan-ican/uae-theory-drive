@@ -71,20 +71,6 @@ export function TheoryApp({ questions }: { questions: TheoryQuestion[] }) {
   }, [isExamLive, activeQuestions, answers]);
 
   useEffect(() => {
-    if (view !== 'practice' && view !== 'exam') return;
-    // Preload current question's Right Move GIF so answer flip is instant on mobile
-    if (currentQuestion) {
-      const ansImg = new window.Image();
-      ansImg.src = currentQuestion.answerGif;
-    }
-    const nextQ = activeQuestions[currentIndex + 1];
-    if (nextQ) {
-      const nextImg = new window.Image();
-      nextImg.src = nextQ.questionGif;
-    }
-  }, [view, activeQuestions, currentIndex, currentQuestion]);
-
-  useEffect(() => {
     if (isExamLive) setGifView('question');
     else if (selectedOption !== undefined) setGifView('answer');
     else setGifView('question');
@@ -420,7 +406,8 @@ export function TheoryApp({ questions }: { questions: TheoryQuestion[] }) {
               </div>
 
               <GifStage
-                src={gifView === 'answer' ? currentQuestion.answerGif : currentQuestion.questionGif}
+                sceneId={currentQuestion.id}
+                mode={gifView}
                 alt={`${currentQuestion.title} — ${gifView === 'answer' ? 'Right move' : 'Scenario'}`}
               />
 
@@ -576,8 +563,8 @@ export function TheoryApp({ questions }: { questions: TheoryQuestion[] }) {
                     <span className="meta-caption">Ch {q.chapter} · p. {q.page}</span>
                   </div>
                   <div className="gallery-pair">
-                    <GifStage src={q.questionGif} alt={`${q.title} scenario`} showReplay={false} lazy />
-                    <GifStage src={q.answerGif} alt={`${q.title} right move`} showReplay={false} lazy />
+                    <GifStage sceneId={q.id} mode="question" alt={`${q.title} scenario`} />
+                    <GifStage sceneId={q.id} mode="answer" alt={`${q.title} right move`} />
                   </div>
                   <p className="gallery-desc">{q.explanation}</p>
                 </article>
