@@ -72,11 +72,17 @@ export function TheoryApp({ questions }: { questions: TheoryQuestion[] }) {
 
   useEffect(() => {
     if (view !== 'practice' && view !== 'exam') return;
+    // Preload current question's Right Move GIF so answer flip is instant on mobile
+    if (currentQuestion) {
+      const ansImg = new window.Image();
+      ansImg.src = currentQuestion.answerGif;
+    }
     const nextQ = activeQuestions[currentIndex + 1];
-    if (!nextQ) return;
-    const img = new window.Image();
-    img.src = nextQ.questionGif;
-  }, [view, activeQuestions, currentIndex]);
+    if (nextQ) {
+      const nextImg = new window.Image();
+      nextImg.src = nextQ.questionGif;
+    }
+  }, [view, activeQuestions, currentIndex, currentQuestion]);
 
   useEffect(() => {
     if (isExamLive) setGifView('question');
